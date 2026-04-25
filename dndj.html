@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DnDJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'CustomFont';
+  src: url('font.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --fg: #ffffff;
+  --bg: #000000;
+  --dim: #6a6a6a;
+  --mid: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'CustomFont', 'Press Start 2P', monospace;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.018) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,255,255,0.018) 3px 4px);
+  padding: 24px;
+}
+
+/* ─── BUTTONS / INPUTS (pixel block style) ─── */
+button, .btn {
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 4px 4px 0 0 var(--fg);
+  transition: none;
+  user-select: none;
+}
+button:hover, .btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+button:active, .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--fg);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: 4px 4px 0 0 var(--fg);
+  transform: none;
+}
+button.active, .btn.active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+input[type="text"], input[type="password"], input[type="number"] {
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  letter-spacing: 0.08em;
+}
+input[type="text"]:focus, input[type="password"]:focus {
+  background: #111;
+}
+
+/* Pixel slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, var(--fg) 0 4px, transparent 4px 8px) 0 0/100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--fg) 0 4px, transparent 4px 8px) 0 100%/100% 2px no-repeat,
+    var(--bg);
+  border: 2px solid var(--fg);
+}
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  background: var(--bg);
+  border: 2px solid var(--fg);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  margin-top: -9px;
+  cursor: pointer;
+  border-radius: 0;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+/* Checkbox */
+.pixel-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.pixel-check input { display: none; }
+.pixel-check .box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--fg);
+  background: var(--bg);
+  position: relative;
+  flex-shrink: 0;
+}
+.pixel-check input:checked + .box::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background:
+    linear-gradient(45deg, transparent 45%, var(--fg) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--fg) 45% 55%, transparent 55%);
+}
+
+label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+/* ─── LAYOUT ─── */
+.app-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  border: 2px solid var(--fg);
+  box-shadow: 6px 6px 0 0 var(--fg);
+  padding: 18px 24px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+.header .logo {
+  font-size: 22px;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+.header .sub {
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+}
+
+/* ─── LOADING SCREEN ─── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  gap: 32px;
+}
+.loading-screen .label {
+  font-size: 24px;
+  letter-spacing: 0.3em;
+}
+.loading-screen .label::after {
+  content: '';
+  display: inline-block;
+  width: 1ch;
+  animation: dots 1s steps(4, end) infinite;
+}
+@keyframes dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+}
+
+.pixel-spinner {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  animation: spin 0.9s steps(8, end) infinite;
+}
+.pixel-spinner span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--fg);
+  top: 50%;
+  left: 50%;
+  margin: -4px 0 0 -4px;
+}
+.pixel-spinner span:nth-child(1) { transform: translate(0, -20px); opacity: 1; }
+.pixel-spinner span:nth-child(2) { transform: translate(14px, -14px); opacity: 0.85; }
+.pixel-spinner span:nth-child(3) { transform: translate(20px, 0); opacity: 0.7; }
+.pixel-spinner span:nth-child(4) { transform: translate(14px, 14px); opacity: 0.55; }
+.pixel-spinner span:nth-child(5) { transform: translate(0, 20px); opacity: 0.4; }
+.pixel-spinner span:nth-child(6) { transform: translate(-14px, 14px); opacity: 0.3; }
+.pixel-spinner span:nth-child(7) { transform: translate(-20px, 0); opacity: 0.2; }
+.pixel-spinner span:nth-child(8) { transform: translate(-14px, -14px); opacity: 0.15; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progress-bar {
+  width: 320px;
+  height: 16px;
+  border: 2px solid var(--fg);
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.progress-bar .fill {
+  height: 100%;
+  background: var(--fg);
+  width: 0%;
+  transition: width 0.2s;
+  background-image: repeating-linear-gradient(90deg, var(--fg) 0 6px, var(--bg) 6px 8px);
+}
+.progress-text {
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.15em;
+}
+
+/* ─── PLAYER VIEW ─── */
+.player-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px 0;
+}
+
+.eq-frame {
+  border: 2px solid var(--fg);
+  box-shadow: 6px 6px 0 0 var(--fg);
+  padding: 12px;
+  background: var(--bg);
+}
+.eq-canvas {
+  display: block;
+  width: 640px;
+  max-width: 80vw;
+  height: 240px;
+  background: var(--bg);
+  image-rendering: pixelated;
+}
+
+.now-playing {
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  min-height: 1.4em;
+  max-width: 80vw;
+  word-break: break-all;
+}
+.now-playing .lbl {
+  color: var(--dim);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.volume-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 360px;
+  max-width: 80vw;
+  align-items: center;
+}
+.volume-block .row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+}
+.volume-block .vol-num {
+  min-width: 40px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.dm-link {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  border: 1px solid var(--dim);
+  padding: 6px 10px;
+}
+.dm-link:hover { color: var(--fg); border-color: var(--fg); }
+
+/* ─── PASSWORD ─── */
+.pw-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.pw-box .frame {
+  border: 2px solid var(--fg);
+  box-shadow: 6px 6px 0 0 var(--fg);
+  padding: 36px 40px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 340px;
+}
+.pw-box .title {
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+.pw-box .err {
+  color: var(--fg);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 6px;
+  text-align: center;
+}
+
+/* ─── DM PANEL ─── */
+.dm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  flex: 1;
+}
+.dm-panel {
+  border: 2px solid var(--fg);
+  box-shadow: 6px 6px 0 0 var(--fg);
+  background: var(--bg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+.dm-panel .panel-title {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  border-bottom: 2px solid var(--fg);
+  padding-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dm-panel .panel-title .meta {
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.15em;
+}
+
+.span-2 { grid-column: 1 / -1; }
+
+.uploader {
+  border: 2px dashed var(--fg);
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+}
+.uploader:hover { color: var(--fg); background: #0a0a0a; }
+.uploader.drag { background: #111; color: var(--fg); }
+.uploader input { display: none; }
+
+.transport {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.transport .top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.15em;
+}
+.transport .scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.transport .scrub-row input[type="range"] { flex: 1; }
+.transport .controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.transport .controls button { min-width: 56px; }
+
+.crossfade-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.crossfade-row .slider-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+}
+.crossfade-row .slider-group input { flex: 1; }
+
+.queue-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.queue-list::-webkit-scrollbar { width: 8px; }
+.queue-list::-webkit-scrollbar-track { background: var(--bg); border: 1px solid var(--dim); }
+.queue-list::-webkit-scrollbar-thumb { background: var(--fg); }
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--mid);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  user-select: none;
+}
+.queue-item:hover { border-color: var(--fg); }
+.queue-item.playing {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.queue-item .num {
+  font-size: 9px;
+  width: 20px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.queue-item .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queue-item .actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.queue-item .actions button {
+  padding: 3px 6px;
+  font-size: 8px;
+  box-shadow: 2px 2px 0 0 var(--fg);
+  min-width: auto;
+}
+.queue-item.playing .actions button {
+  border-color: var(--bg);
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 2px 2px 0 0 var(--bg);
+}
+.queue-item.playing .actions button:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.empty-state {
+  text-align: center;
+  font-size: 10px;
+  color: var(--dim);
+  padding: 24px;
+  letter-spacing: 0.15em;
+}
+
+.dm-eq-frame {
+  border: 2px solid var(--fg);
+  background: var(--bg);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dm-eq-canvas {
+  width: 100%;
+  height: 160px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 10px 18px;
+  border: 2px solid var(--fg);
+  box-shadow: 4px 4px 0 0 var(--fg);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  z-index: 999;
+  pointer-events: none;
+  animation: toastIn 0.15s steps(2);
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 720px) {
+  .dm-grid { grid-template-columns: 1fr; }
+  .header .logo { font-size: 16px; }
+  body { padding: 12px; }
+  .eq-canvas { height: 160px; }
+}
+
+/* hide audio-related elements from casual inspection */
+audio, video { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(function() {
+'use strict';
+
+// ════════════════════════════════════════════════════════════
+//   CONSTANTS / STATE
+// ════════════════════════════════════════════════════════════
+
+const PASSWORD = 'wheelyboy';
+const KEY_LIBRARY = 'dndj-library';
+const KEY_STATE   = 'dndj-state';
+const KEY_TRACK   = (id, n) => `dndj-tk-${id}-c${n}`;
+const CHUNK_BYTES = 3_500_000; // safe under 5MB after base64 expansion
+const POLL_MS     = 700;
+const MAX_FILE_BYTES = 12_000_000; // ~12MB per track upload cap (storage realism)
+
+const app = document.getElementById('app');
+
+// Audio engine state — buffers held in CLOSURE, never on window
+let audioCtx = null;
+let analyser = null;
+let masterGain = null;
+const decodedBuffers = new Map(); // id → AudioBuffer (private)
+let activeSources = []; // [{src, gain, trackId, startedAt, offset}]
+let stateVersion = -1;
+let pollTimer = null;
+let myPlayerVolume = 1.0; // local-only multiplier (≥0.1)
+let isDM = false;
+let library = []; // [{id, name, chunks, size}]
+let playState = null;
+let suppressNextPoll = false; // DM: don't snap back during local edits
+let currentRoute = '';
+
+// ════════════════════════════════════════════════════════════
+//   STORAGE HELPERS (chunking, shared)
+// ════════════════════════════════════════════════════════════
+
+async function storageGet(key) {
+  try {
+    const r = await window.storage.get(key, true);
+    return r ? r.value : null;
+  } catch (e) { return null; }
+}
+async function storageSet(key, val) {
+  try {
+    return await window.storage.set(key, typeof val === 'string' ? val : JSON.stringify(val), true);
+  } catch (e) { console.warn('storage set fail', key, e); return null; }
+}
+async function storageDel(key) {
+  try { return await window.storage.delete(key, true); } catch(e) { return null; }
+}
+
+// base64 helpers (chunked to avoid call-stack overflow)
+function ab2b64(buf) {
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(s);
+}
+function b642ab(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+async function fetchLibrary() {
+  const raw = await storageGet(KEY_LIBRARY);
+  if (!raw) return [];
+  try { return JSON.parse(raw); } catch { return []; }
+}
+async function saveLibrary(lib) { await storageSet(KEY_LIBRARY, lib); }
+
+async function fetchState() {
+  const raw = await storageGet(KEY_STATE);
+  if (!raw) return defaultState();
+  try { return JSON.parse(raw); } catch { return defaultState(); }
+}
+async function saveState(s) { await storageSet(KEY_STATE, s); }
+
+function defaultState() {
+  return {
+    version: 0,
+    queue: [],            // [trackId,...]
+    queueIdx: -1,
+    isPlaying: false,
+    posAtAnchor: 0,       // position (s) when anchorTime was set
+    anchorTime: 0,        // wall clock (ms) when posAtAnchor was set
+    dmVolume: 0.8,        // 0..1
+    crossfade: false,
+    crossfadeTime: 3,     // seconds
+    loop: false,          // single-track loop
+  };
+}
+
+async function uploadTrack(file, onProgress) {
+  if (file.size > MAX_FILE_BYTES) {
+    throw new Error(`File too big (max ${(MAX_FILE_BYTES/1_000_000)|0}MB)`);
+  }
+  const buf = await file.arrayBuffer();
+  // pre-validate by trying to decode
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  await audioCtx.decodeAudioData(buf.slice(0));
+
+  const id = 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const totalChunks = Math.ceil(buf.byteLength / CHUNK_BYTES);
+  for (let i = 0; i < totalChunks; i++) {
+    const slice = buf.slice(i * CHUNK_BYTES, (i+1) * CHUNK_BYTES);
+    const b64 = ab2b64(slice);
+    await storageSet(KEY_TRACK(id, i), b64);
+    if (onProgress) onProgress((i+1)/totalChunks);
+  }
+  const meta = { id, name: file.name.replace(/\.[^.]+$/, ''), chunks: totalChunks, size: buf.byteLength };
+  const lib = await fetchLibrary();
+  lib.push(meta);
+  await saveLibrary(lib);
+  return meta;
+}
+
+async function loadTrackBuffer(meta, onProgress) {
+  if (decodedBuffers.has(meta.id)) return decodedBuffers.get(meta.id);
+  const parts = [];
+  for (let i = 0; i < meta.chunks; i++) {
+    const b64 = await storageGet(KEY_TRACK(meta.id, i));
+    if (!b64) throw new Error('Missing chunk ' + i + ' for ' + meta.id);
+    parts.push(new Uint8Array(b642ab(b64)));
+    if (onProgress) onProgress((i+1)/meta.chunks);
+  }
+  const total = parts.reduce((s,p)=>s+p.length,0);
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const p of parts) { out.set(p, off); off += p.length; }
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await audioCtx.decodeAudioData(out.buffer);
+  decodedBuffers.set(meta.id, decoded);
+  return decoded;
+}
+
+async function deleteTrack(id) {
+  const lib = await fetchLibrary();
+  const meta = lib.find(t => t.id === id);
+  if (!meta) return;
+  for (let i = 0; i < meta.chunks; i++) await storageDel(KEY_TRACK(id, i));
+  const newLib = lib.filter(t => t.id !== id);
+  await saveLibrary(newLib);
+  decodedBuffers.delete(id);
+  // also remove from queue
+  const st = await fetchState();
+  const newQueue = st.queue.filter(qid => qid !== id);
+  if (st.queue[st.queueIdx] === id) {
+    st.isPlaying = false; st.queueIdx = -1; st.posAtAnchor = 0;
+  } else if (st.queueIdx >= 0) {
+    const playingId = st.queue[st.queueIdx];
+    st.queueIdx = newQueue.indexOf(playingId);
+  }
+  st.queue = newQueue;
+  st.version++;
+  await saveState(st);
+}
+
+// ════════════════════════════════════════════════════════════
+//   AUDIO ENGINE
+// ════════════════════════════════════════════════════════════
+
+function ensureAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 128;
+  analyser.smoothingTimeConstant = 0.7;
+  masterGain.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  masterGain.gain.value = computeOutputGain();
+}
+
+function computeOutputGain() {
+  const dm = (playState && typeof playState.dmVolume === 'number') ? playState.dmVolume : 0.8;
+  const me = isDM ? 1.0 : Math.max(0.1, Math.min(1.0, myPlayerVolume));
+  return dm * me;
+}
+
+function applyVolume() {
+  if (!masterGain) return;
+  masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+  masterGain.gain.setValueAtTime(computeOutputGain(), audioCtx.currentTime);
+}
+
+function stopAllSources(fadeSec = 0) {
+  const t0 = audioCtx ? audioCtx.currentTime : 0;
+  for (const s of activeSources) {
+    try {
+      s.gain.gain.cancelScheduledValues(t0);
+      s.gain.gain.setValueAtTime(s.gain.gain.value, t0);
+      if (fadeSec > 0) s.gain.gain.linearRampToValueAtTime(0, t0 + fadeSec);
+      else s.gain.gain.setValueAtTime(0, t0);
+      s.src.stop(t0 + fadeSec + 0.05);
+    } catch(e) {}
+  }
+  setTimeout(() => {
+    activeSources = activeSources.filter(s => !s._gone);
+  }, (fadeSec + 0.1) * 1000);
+  activeSources.forEach(s => s._gone = true);
+  activeSources = [];
+}
+
+function startTrack(buffer, trackId, offset, fadeIn = 0) {
+  ensureAudio();
+  const src = audioCtx.createBufferSource();
+  src.buffer = buffer;
+  src.loop = !!(playState && playState.loop);
+  const g = audioCtx.createGain();
+  g.gain.value = fadeIn > 0 ? 0 : 1;
+  src.connect(g);
+  g.connect(masterGain);
+  const t0 = audioCtx.currentTime;
+  if (fadeIn > 0) g.gain.linearRampToValueAtTime(1, t0 + fadeIn);
+  try { src.start(t0, Math.max(0, Math.min(offset, buffer.duration - 0.01))); } catch(e) {}
+
+  const entry = { src, gain: g, trackId, startedAt: t0, offset };
+  activeSources.push(entry);
+
+  src.onended = () => {
+    entry._gone = true;
+    // If this was the playing source and not loop, advance (DM only triggers advance)
+    if (isDM && playState && playState.isPlaying && !playState.loop) {
+      // Only advance if this was the *current* track and natural ending
+      if (playState.queue[playState.queueIdx] === trackId && !entry._manualStop) {
+        const elapsed = audioCtx.currentTime - entry.startedAt + entry.offset;
+        if (elapsed >= buffer.duration - 0.5) {
+          dmAdvanceQueue();
+        }
+      }
+    }
+  };
+  return entry;
+}
+
+async function syncToState(newState) {
+  if (!audioCtx) return;
+  const wasPlaying = playState && playState.isPlaying;
+  const oldTrackId = playState && playState.queueIdx >= 0 ? playState.queue[playState.queueIdx] : null;
+  const newTrackId = newState.queueIdx >= 0 ? newState.queue[newState.queueIdx] : null;
+  const trackChanged = oldTrackId !== newTrackId;
+
+  playState = newState;
+  applyVolume();
+
+  // loop change?
+  for (const s of activeSources) {
+    try { s.src.loop = !!playState.loop; } catch(e) {}
+  }
+
+  if (!newState.isPlaying || !newTrackId) {
+    if (activeSources.length > 0) {
+      activeSources.forEach(s => s._manualStop = true);
+      stopAllSources(0);
+    }
+    return;
+  }
+
+  const meta = library.find(t => t.id === newTrackId);
+  if (!meta) return;
+  let buffer;
+  try { buffer = await loadTrackBuffer(meta); } catch(e) { console.warn(e); return; }
+
+  // Compute current playback offset
+  const elapsedSinceAnchor = (Date.now() - newState.anchorTime) / 1000;
+  const targetPos = newState.posAtAnchor + elapsedSinceAnchor;
+  const offset = newState.loop ? (targetPos % buffer.duration) : Math.min(targetPos, buffer.duration - 0.05);
+
+  if (trackChanged || activeSources.length === 0) {
+    const xf = newState.crossfade && oldTrackId && wasPlaying ? newState.crossfadeTime : 0;
+    if (activeSources.length > 0) {
+      activeSources.forEach(s => s._manualStop = true);
+      stopAllSources(xf);
+    }
+    startTrack(buffer, newTrackId, Math.max(0, offset), xf);
+  } else {
+    // same track, possibly drift correction
+    const cur = activeSources[activeSources.length - 1];
+    if (!cur) {
+      startTrack(buffer, newTrackId, Math.max(0, offset), 0);
+    } else {
+      const curPos = (audioCtx.currentTime - cur.startedAt) + cur.offset;
+      if (Math.abs(curPos - targetPos) > 0.6) {
+        cur._manualStop = true;
+        stopAllSources(0);
+        startTrack(buffer, newTrackId, Math.max(0, offset), 0);
+      }
+    }
+  }
+}
+
+function dmAdvanceQueue() {
+  if (!playState || playState.queue.length === 0) return;
+  let next = playState.queueIdx + 1;
+  if (next >= playState.queue.length) {
+    // end
+    playState.isPlaying = false;
+    playState.queueIdx = -1;
+    playState.posAtAnchor = 0;
+    playState.anchorTime = Date.now();
+  } else {
+    playState.queueIdx = next;
+    playState.posAtAnchor = 0;
+    playState.anchorTime = Date.now();
+    playState.isPlaying = true;
+  }
+  playState.version++;
+  saveState(playState).then(() => syncToState(playState));
+  if (currentRoute === 'dm') renderDM();
+}
+
+// ════════════════════════════════════════════════════════════
+//   POLLING
+// ════════════════════════════════════════════════════════════
+
+async function pollLoop() {
+  try {
+    if (!suppressNextPoll) {
+      const st = await fetchState();
+      if (st.version !== stateVersion) {
+        stateVersion = st.version;
+        const lib = await fetchLibrary();
+        library = lib;
+        await syncToState(st);
+        if (currentRoute === 'player') updatePlayerView();
+        if (currentRoute === 'dm') renderDM();
+      }
+    } else {
+      suppressNextPoll = false;
+    }
+  } catch(e) { console.warn('poll', e); }
+  pollTimer = setTimeout(pollLoop, POLL_MS);
+}
+
+function startPolling() {
+  if (pollTimer) clearTimeout(pollTimer);
+  pollLoop();
+}
+
+// ════════════════════════════════════════════════════════════
+//   PIXEL EQUALIZER
+// ════════════════════════════════════════════════════════════
+
+function startEqualizer(canvas, options = {}) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const numBars = options.bars || 16;
+  const blockH = options.block || 8;
+  const blockGap = 1;
+  const dpr = 1; // keep pixel-perfect, no DPR scaling
+  function resize() {
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const peaks = new Array(numBars).fill(0);
+  const peakDecay = 0.4; // px per frame
+
+  function frame() {
+    ensureAudio();
+    const W = canvas.width, H = canvas.height;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+
+    let data;
+    if (analyser && (playState && playState.isPlaying && activeSources.length > 0)) {
+      data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(data);
+    } else {
+      data = null;
+    }
+
+    const barW = Math.floor(W / numBars) - 2;
+    for (let i = 0; i < numBars; i++) {
+      let v = 0;
+      if (data) {
+        // map bar to frequency bin (skip top quarter as it's mostly empty)
+        const binIdx = Math.floor((i / numBars) * (data.length * 0.75));
+        v = data[binIdx] / 255;
+      } else {
+        // idle pulse: low ambient bars
+        v = 0.05 + 0.04 * Math.sin(Date.now()/600 + i*0.5);
+      }
+      const targetH = v * H * 0.9;
+      const blocks = Math.floor(targetH / (blockH + blockGap));
+      const x = i * (barW + 2) + 1;
+      ctx.fillStyle = '#fff';
+      for (let b = 0; b < blocks; b++) {
+        const y = H - (b+1) * (blockH + blockGap);
+        ctx.fillRect(x, y, barW, blockH);
+      }
+      // peak marker
+      const targetPeakY = H - targetH;
+      if (peaks[i] === 0 || targetPeakY < peaks[i]) peaks[i] = targetPeakY;
+      else peaks[i] = Math.min(H - blockH, peaks[i] + peakDecay);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x, Math.max(0, peaks[i] - blockH - 2), barW, 2);
+    }
+
+    canvas._raf = requestAnimationFrame(frame);
+  }
+  if (canvas._raf) cancelAnimationFrame(canvas._raf);
+  frame();
+}
+
+// ════════════════════════════════════════════════════════════
+//   TOAST
+// ════════════════════════════════════════════════════════════
+
+let toastT;
+function toast(msg) {
+  let el = document.querySelector('.toast');
+  if (el) el.remove();
+  el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.remove(), 2200);
+}
+
+// ════════════════════════════════════════════════════════════
+//   FORMATTING
+// ════════════════════════════════════════════════════════════
+
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+// ════════════════════════════════════════════════════════════
+//   VIEWS
+// ════════════════════════════════════════════════════════════
+
+function clearApp() {
+  app.innerHTML = '';
+}
+
+function renderHeader(sub) {
+  return `
+    <div class="header">
+      <div>
+        <div class="logo">DnDJ</div>
+        <div class="sub">${sub || ''}</div>
+      </div>
+      <div class="sub">${isDM ? 'DUNGEON MASTER' : 'PLAYER'}</div>
+    </div>`;
+}
+
+// ── LOADING ──
+function renderLoading(label) {
+  clearApp();
+  app.innerHTML = `
+    <div class="loading-screen">
+      <div class="pixel-spinner">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="label">LOADING</div>
+      <div class="progress-bar"><div class="fill"></div></div>
+      <div class="progress-text" id="ld-text">${label || 'INITIALIZING'}</div>
+    </div>`;
+}
+function setLoadingProgress(pct, txt) {
+  const f = document.querySelector('.loading-screen .fill');
+  if (f) f.style.width = (pct*100).toFixed(1) + '%';
+  const t = document.getElementById('ld-text');
+  if (t && txt) t.textContent = txt;
+}
+
+// ── PLAYER VIEW ──
+function renderPlayer() {
+  currentRoute = 'player';
+  clearApp();
+  app.innerHTML = `
+    <div class="app-wrap">
+      ${renderHeader('TUNES FOR YOUR ADVENTURE')}
+      <div class="player-view">
+        <div class="eq-frame">
+          <canvas class="eq-canvas" id="eq"></canvas>
+        </div>
+        <div class="now-playing">
+          <span class="lbl">NOW PLAYING</span>
+          <span id="np-name">— SILENCE —</span>
+        </div>
+        <div class="volume-block">
+          <label>YOUR VOLUME (10% - 100%)</label>
+          <div class="row">
+            <input type="range" id="pvol" min="10" max="100" step="1" value="${Math.round(myPlayerVolume*100)}">
+            <div class="vol-num" id="pvol-num">${Math.round(myPlayerVolume*100)}%</div>
+          </div>
+        </div>
+      </div>
+      <a class="dm-link" href="#/set">DM PANEL →</a>
+    </div>`;
+
+  const canvas = document.getElementById('eq');
+  startEqualizer(canvas, { bars: 24, block: 8 });
+
+  const pvol = document.getElementById('pvol');
+  const pvolNum = document.getElementById('pvol-num');
+  pvol.addEventListener('input', (e) => {
+    let v = parseInt(e.target.value, 10);
+    if (v < 10) v = 10;
+    myPlayerVolume = v / 100;
+    pvolNum.textContent = v + '%';
+    applyVolume();
+  });
+
+  updatePlayerView();
+}
+function updatePlayerView() {
+  if (currentRoute !== 'player') return;
+  const np = document.getElementById('np-name');
+  if (!np) return;
+  if (playState && playState.isPlaying && playState.queueIdx >= 0) {
+    const t = library.find(x => x.id === playState.queue[playState.queueIdx]);
+    np.textContent = t ? t.name : '— UNKNOWN —';
+  } else {
+    np.textContent = '— SILENCE —';
+  }
+}
+
+// ── PASSWORD ──
+function renderPassword(errMsg) {
+  currentRoute = 'pw';
+  clearApp();
+  app.innerHTML = `
+    <div class="app-wrap">
+      ${renderHeader('DM ACCESS')}
+      <div class="pw-box">
+        <div class="frame">
+          <div class="title">► DM ACCESS</div>
+          <label>ENTER PASSWORD</label>
+          <input type="password" id="pw" autofocus autocomplete="off" spellcheck="false">
+          ${errMsg ? `<div class="err">${errMsg}</div>` : ''}
+          <div style="display:flex; gap:10px;">
+            <button id="pw-go" style="flex:1;">ENTER</button>
+            <button id="pw-back" onclick="location.hash=''">BACK</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  const inp = document.getElementById('pw');
+  const tryEnter = () => {
+    if (inp.value === PASSWORD) {
+      sessionStorage.setItem('dndj-dm', '1');
+      isDM = true;
+      location.hash = '#/set';
+      renderDM();
+    } else {
+      renderPassword('WRONG PASSWORD');
+    }
+  };
+  document.getElementById('pw-go').addEventListener('click', tryEnter);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+}
+
+// ── DM PANEL ──
+function renderDM() {
+  currentRoute = 'dm';
+  if (!playState) playState = defaultState();
+  const cur = playState.queueIdx >= 0 ? library.find(t => t.id === playState.queue[playState.queueIdx]) : null;
+  const curBuf = cur ? decodedBuffers.get(cur.id) : null;
+  const dur = curBuf ? curBuf.duration : 0;
+  const elapsed = (playState.isPlaying && playState.anchorTime)
+    ? (playState.posAtAnchor + (Date.now() - playState.anchorTime)/1000)
+    : playState.posAtAnchor;
+  const pos = curBuf ? Math.min(elapsed, dur) : 0;
+
+  clearApp();
+  app.innerHTML = `
+    <div class="app-wrap">
+      ${renderHeader('CONTROL DECK')}
+      <div class="dm-grid">
+
+        <!-- LIBRARY UPLOADER -->
+        <div class="dm-panel span-2">
+          <div class="panel-title">► LIBRARY <span class="meta" id="lib-count">${library.length} TRACK${library.length===1?'':'S'}</span></div>
+          <label class="uploader" id="upl">
+            <input type="file" multiple accept="audio/*" id="upl-input">
+            DROP AUDIO FILES HERE OR CLICK TO UPLOAD<br>
+            <span style="font-size:9px;opacity:.6;">MAX ${(MAX_FILE_BYTES/1_000_000)|0}MB PER FILE · MP3 / WAV / OGG / M4A</span>
+          </label>
+        </div>
+
+        <!-- TRANSPORT / PLAYBACK -->
+        <div class="dm-panel">
+          <div class="panel-title">► TRANSPORT</div>
+          <div class="now-playing" style="text-align:left;font-size:12px;letter-spacing:.1em;">
+            <span class="lbl" style="text-align:left;">NOW PLAYING</span>
+            <span id="dm-np">${cur ? cur.name : '— NOTHING SELECTED —'}</span>
+          </div>
+          <div class="transport">
+            <div class="top">
+              <span id="dm-cur">${fmtTime(pos)}</span>
+              <span id="dm-dur">${fmtTime(dur)}</span>
+            </div>
+            <div class="scrub-row">
+              <input type="range" id="scrub" min="0" max="${dur*1000|0}" value="${pos*1000|0}" ${cur?'':'disabled'}>
+            </div>
+            <div class="controls">
+              <button id="prev" ${playState.queueIdx <= 0 ? 'disabled' : ''}>◄◄</button>
+              <button id="play" ${cur?'':'disabled'}>${playState.isPlaying ? '❚❚ PAUSE' : '▶ PLAY'}</button>
+              <button id="stop" ${cur?'':'disabled'}>■ STOP</button>
+              <button id="next" ${playState.queueIdx < 0 || playState.queueIdx >= playState.queue.length - 1 ? 'disabled' : ''}>►►</button>
+              <button id="loop" class="${playState.loop?'active':''}" ${cur?'':'disabled'}>↻ LOOP</button>
+            </div>
+          </div>
+          <div>
+            <label>MASTER VOLUME (DM)</label>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <input type="range" id="dvol" min="0" max="100" step="1" value="${Math.round(playState.dmVolume*100)}" style="flex:1;">
+              <div class="vol-num" style="min-width:42px;text-align:right;font-size:11px;" id="dvol-num">${Math.round(playState.dmVolume*100)}%</div>
+            </div>
+          </div>
+          <div>
+            <label>CROSSFADE</label>
+            <div class="crossfade-row">
+              <label class="pixel-check">
+                <input type="checkbox" id="xf" ${playState.crossfade?'checked':''}>
+                <span class="box"></span>
+                <span style="font-size:10px;letter-spacing:.15em;">ENABLE</span>
+              </label>
+              <div class="slider-group">
+                <input type="range" id="xft" min="0.5" max="10" step="0.5" value="${playState.crossfadeTime}">
+                <div class="vol-num" style="min-width:42px;text-align:right;font-size:11px;" id="xft-num">${playState.crossfadeTime}S</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EQUALIZER -->
+        <div class="dm-panel">
+          <div class="panel-title">► EQUALIZER</div>
+          <div class="dm-eq-frame">
+            <canvas class="dm-eq-canvas" id="dm-eq"></canvas>
+          </div>
+          <div style="font-size:9px;color:var(--dim);letter-spacing:.15em;">REAL-TIME FREQUENCY ANALYSIS · WEB AUDIO API</div>
+          <div style="flex:1;"></div>
+          <button onclick="(${logoutDM.toString()})()" style="align-self:flex-start;">← LOGOUT</button>
+        </div>
+
+        <!-- QUEUE -->
+        <div class="dm-panel span-2">
+          <div class="panel-title">► PLAYBACK QUEUE <span class="meta">${playState.queue.length} IN QUEUE</span></div>
+          ${library.length === 0
+            ? '<div class="empty-state">UPLOAD AUDIO FILES TO BEGIN</div>'
+            : `<ul class="queue-list" id="qlist">
+                ${library.map((t, i) => {
+                  const inQ = playState.queue.indexOf(t.id);
+                  const isPlaying = inQ === playState.queueIdx && playState.isPlaying;
+                  const cls = (inQ === playState.queueIdx) ? 'playing' : '';
+                  return `
+                    <li class="queue-item ${cls}" data-id="${t.id}">
+                      <span class="num">${inQ >= 0 ? (inQ+1).toString().padStart(2,'0') : '--'}</span>
+                      <span class="name">${escapeHTML(t.name)}</span>
+                      <span class="actions">
+                        <button class="play-now" data-id="${t.id}">▶</button>
+                        ${inQ >= 0
+                          ? `<button class="rm" data-id="${t.id}">✕Q</button>`
+                          : `<button class="add" data-id="${t.id}">+Q</button>`}
+                        <button class="del" data-id="${t.id}">DEL</button>
+                      </span>
+                    </li>`;
+                }).join('')}
+              </ul>`}
+        </div>
+
+      </div>
+    </div>`;
+
+  // ── DM events ──
+
+  // Upload
+  const upInput = document.getElementById('upl-input');
+  const upLabel = document.getElementById('upl');
+  upLabel.addEventListener('dragover', e => { e.preventDefault(); upLabel.classList.add('drag'); });
+  upLabel.addEventListener('dragleave', () => upLabel.classList.remove('drag'));
+  upLabel.addEventListener('drop', async e => {
+    e.preventDefault();
+    upLabel.classList.remove('drag');
+    if (e.dataTransfer.files) await handleUploads(e.dataTransfer.files);
+  });
+  upInput.addEventListener('change', async e => {
+    if (e.target.files.length) await handleUploads(e.target.files);
+    e.target.value = '';
+  });
+
+  // Transport
+  const playBtn = document.getElementById('play');
+  if (playBtn) playBtn.addEventListener('click', dmTogglePlay);
+  const stopBtn = document.getElementById('stop');
+  if (stopBtn) stopBtn.addEventListener('click', dmStop);
+  const prevBtn = document.getElementById('prev');
+  if (prevBtn) prevBtn.addEventListener('click', () => dmStep(-1));
+  const nextBtn = document.getElementById('next');
+  if (nextBtn) nextBtn.addEventListener('click', () => dmStep(1));
+  const loopBtn = document.getElementById('loop');
+  if (loopBtn) loopBtn.addEventListener('click', dmToggleLoop);
+
+  // Scrub
+  const scrub = document.getElementById('scrub');
+  if (scrub && cur) {
+    let scrubbing = false;
+    scrub.addEventListener('input', () => { scrubbing = true; suppressNextPoll = true; });
+    scrub.addEventListener('change', async () => {
+      const newPos = scrub.value / 1000;
+      playState.posAtAnchor = newPos;
+      playState.anchorTime = Date.now();
+      playState.version++;
+      await saveState(playState);
+      await syncToState(playState);
+      scrubbing = false;
+      renderDM();
+    });
+  }
+
+  // Volume
+  const dvol = document.getElementById('dvol');
+  const dvolNum = document.getElementById('dvol-num');
+  dvol.addEventListener('input', () => {
+    dvolNum.textContent = dvol.value + '%';
+    playState.dmVolume = dvol.value / 100;
+    applyVolume();
+  });
+  dvol.addEventListener('change', async () => {
+    suppressNextPoll = true;
+    playState.version++;
+    await saveState(playState);
+  });
+
+  // Crossfade
+  const xf = document.getElementById('xf');
+  const xft = document.getElementById('xft');
+  const xftNum = document.getElementById('xft-num');
+  xf.addEventListener('change', async () => {
+    suppressNextPoll = true;
+    playState.crossfade = xf.checked;
+    playState.version++;
+    await saveState(playState);
+  });
+  xft.addEventListener('input', () => { xftNum.textContent = xft.value + 'S'; });
+  xft.addEventListener('change', async () => {
+    suppressNextPoll = true;
+    playState.crossfadeTime = parseFloat(xft.value);
+    playState.version++;
+    await saveState(playState);
+  });
+
+  // Queue
+  document.querySelectorAll('.play-now').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    dmPlayNow(b.dataset.id);
+  }));
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation();
+    await dmAddToQueue(b.dataset.id);
+  }));
+  document.querySelectorAll('.rm').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation();
+    await dmRemoveFromQueue(b.dataset.id);
+  }));
+  document.querySelectorAll('.del').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation();
+    if (confirm('Delete this track from the library?')) {
+      await deleteTrack(b.dataset.id);
+      const lib = await fetchLibrary();
+      library = lib;
+      stateVersion = -1;
+      const st = await fetchState();
+      playState = st;
+      stateVersion = st.version;
+      renderDM();
+    }
+  }));
+
+  // Equalizer
+  startEqualizer(document.getElementById('dm-eq'), { bars: 16, block: 6 });
+
+  // Live progress tick
+  if (cur && playState.isPlaying) {
+    if (window._dmTick) clearInterval(window._dmTick);
+    window._dmTick = setInterval(() => {
+      if (currentRoute !== 'dm') return clearInterval(window._dmTick);
+      if (!playState.isPlaying) return;
+      const e = playState.posAtAnchor + (Date.now() - playState.anchorTime)/1000;
+      const cd = document.getElementById('dm-cur');
+      const sc = document.getElementById('scrub');
+      if (cd) cd.textContent = fmtTime(e);
+      if (sc && !sc.matches(':active')) sc.value = Math.min(e*1000, sc.max);
+    }, 250);
+  }
+}
+
+function logoutDM() {
+  sessionStorage.removeItem('dndj-dm');
+  location.hash = '';
+  location.reload();
+}
+
+async function handleUploads(files) {
+  for (const file of files) {
+    const tname = file.name;
+    try {
+      toast(`UPLOADING: ${tname}`);
+      await uploadTrack(file, () => {});
+      toast(`✓ ADDED: ${tname}`);
+    } catch(e) {
+      console.error(e);
+      toast('FAIL: ' + (e.message || tname));
+    }
+  }
+  const lib = await fetchLibrary();
+  library = lib;
+  // pre-decode for DM
+  for (const t of lib) {
+    try { await loadTrackBuffer(t); } catch(e){}
+  }
+  if (currentRoute === 'dm') renderDM();
+}
+
+async function dmTogglePlay() {
+  if (!playState) return;
+  if (playState.queueIdx < 0 && playState.queue.length > 0) {
+    playState.queueIdx = 0;
+    playState.posAtAnchor = 0;
+  }
+  playState.isPlaying = !playState.isPlaying;
+  playState.anchorTime = Date.now();
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+async function dmStop() {
+  if (!playState) return;
+  playState.isPlaying = false;
+  playState.posAtAnchor = 0;
+  playState.anchorTime = Date.now();
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+async function dmStep(dir) {
+  if (!playState) return;
+  const ni = playState.queueIdx + dir;
+  if (ni < 0 || ni >= playState.queue.length) return;
+  playState.queueIdx = ni;
+  playState.posAtAnchor = 0;
+  playState.anchorTime = Date.now();
+  playState.isPlaying = true;
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+async function dmToggleLoop() {
+  if (!playState) return;
+  playState.loop = !playState.loop;
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+async function dmPlayNow(id) {
+  if (!playState) return;
+  let qi = playState.queue.indexOf(id);
+  if (qi < 0) {
+    playState.queue.push(id);
+    qi = playState.queue.length - 1;
+  }
+  playState.queueIdx = qi;
+  playState.posAtAnchor = 0;
+  playState.anchorTime = Date.now();
+  playState.isPlaying = true;
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+async function dmAddToQueue(id) {
+  if (!playState) return;
+  if (playState.queue.includes(id)) return;
+  playState.queue.push(id);
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  renderDM();
+}
+async function dmRemoveFromQueue(id) {
+  if (!playState) return;
+  const idx = playState.queue.indexOf(id);
+  if (idx < 0) return;
+  playState.queue.splice(idx, 1);
+  if (idx === playState.queueIdx) {
+    playState.isPlaying = false;
+    playState.queueIdx = -1;
+    playState.posAtAnchor = 0;
+  } else if (idx < playState.queueIdx) {
+    playState.queueIdx--;
+  }
+  playState.version++;
+  suppressNextPoll = true;
+  await saveState(playState);
+  await syncToState(playState);
+  renderDM();
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ════════════════════════════════════════════════════════════
+//   ROUTING / INIT
+// ════════════════════════════════════════════════════════════
+
+async function preloadPlayer() {
+  renderLoading('FETCHING LIBRARY');
+  ensureAudio();
+  // unlock audio context (mobile)
+  if (audioCtx.state === 'suspended') {
+    const unlock = () => { audioCtx.resume(); document.removeEventListener('click', unlock); document.removeEventListener('touchstart', unlock); };
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock);
+  }
+  library = await fetchLibrary();
+  setLoadingProgress(0.05, 'PARSING TRACKS');
+
+  if (library.length === 0) {
+    setLoadingProgress(1, 'READY');
+    await new Promise(r => setTimeout(r, 300));
+    playState = await fetchState();
+    stateVersion = playState.version;
+    renderPlayer();
+    startPolling();
+    return;
+  }
+
+  // pre-decode all
+  let totalChunks = library.reduce((s,t) => s + t.chunks, 0);
+  let done = 0;
+  for (let i = 0; i < library.length; i++) {
+    const t = library[i];
+    setLoadingProgress(done/totalChunks, `LOADING ${(i+1)}/${library.length}`);
+    try {
+      await loadTrackBuffer(t, (sub) => {
+        setLoadingProgress((done + sub * t.chunks) / totalChunks, `LOADING ${(i+1)}/${library.length}`);
+      });
+    } catch(e) { console.warn('decode fail', t.name, e); }
+    done += t.chunks;
+  }
+  setLoadingProgress(1, 'READY');
+  await new Promise(r => setTimeout(r, 300));
+
+  playState = await fetchState();
+  stateVersion = playState.version;
+  await syncToState(playState);
+  renderPlayer();
+  startPolling();
+}
+
+async function preloadDM() {
+  renderLoading('LOADING CONSOLE');
+  ensureAudio();
+  if (audioCtx.state === 'suspended') {
+    const unlock = () => { audioCtx.resume(); document.removeEventListener('click', unlock); document.removeEventListener('touchstart', unlock); };
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock);
+  }
+  library = await fetchLibrary();
+  setLoadingProgress(0.1, 'FETCHING STATE');
+  playState = await fetchState();
+  stateVersion = playState.version;
+
+  // decode in background — DM doesn't need to wait for everything to start working
+  if (library.length > 0) {
+    const total = library.reduce((s,t)=>s+t.chunks,0);
+    let done = 0;
+    for (let i = 0; i < library.length; i++) {
+      const t = library[i];
+      setLoadingProgress(0.1 + 0.9 * (done/total), `DECODING ${i+1}/${library.length}`);
+      try { await loadTrackBuffer(t); } catch(e){}
+      done += t.chunks;
+    }
+  }
+  setLoadingProgress(1, 'READY');
+  await new Promise(r => setTimeout(r, 250));
+  await syncToState(playState);
+  renderDM();
+  startPolling();
+}
+
+function route() {
+  const hash = location.hash.replace(/^#/, '');
+  if (hash === '/set') {
+    if (sessionStorage.getItem('dndj-dm') === '1') {
+      isDM = true;
+      preloadDM();
+    } else {
+      isDM = false;
+      renderPassword();
+    }
+  } else {
+    isDM = false;
+    preloadPlayer();
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  if (pollTimer) clearTimeout(pollTimer);
+  if (window._dmTick) clearInterval(window._dmTick);
+  // tear down sources
+  stopAllSources(0);
+  decodedBuffers.clear();
+  route();
+});
+
+// ── Prevent context menu / drag on equalizer for "casual hardening"
+document.addEventListener('contextmenu', e => {
+  if (e.target.tagName === 'CANVAS') e.preventDefault();
+});
+
+route();
+
+})();
+</script>
+</body>
+</html>
