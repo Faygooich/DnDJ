@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><script>window.__resources = {};</script>
+<meta charset="UTF-8">
+<title>День Космонавтики — Соцфак СГУ</title>
+<style>
+@font-face { font-family:'GrandisExtended'; src:url("blob:null/41589cef-b0b3-47df-b6d6-e6c9b7d8ebec") format('truetype'); font-weight:900; }
+@font-face { font-family:'GrandisExtended'; src:url("blob:null/3bfe8c36-43df-40cb-b975-9872090a2f7d") format('truetype'); font-weight:700; }
+@font-face { font-family:'GrandisExtended'; src:url("blob:null/3522ee86-54ac-4e2f-9672-cbdf28db2a0c") format('truetype'); font-weight:500; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:       #0e0e16;
+  --pink:     #C13490;
+  --pink-mid: #C53793;
+  --pink-lt:  #FF73CC;
+  --text:     #FCFCFC;
+  --text-dim: #c8c8d8;
+  --font:     'GrandisExtended', sans-serif;
+}
+
+body {
+  background: #08080f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.post {
+  position: relative;
+  width: 540px;
+  height: 540px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.8), 0 0 0 1px #1a1a2a;
+}
+
+.stars { position:absolute; inset:0; pointer-events:none; }
+.star {
+  position:absolute; background:#fff; border-radius:50%;
+  animation: twinkle var(--d,3s) ease-in-out infinite alternate;
+  animation-delay: var(--delay,0s);
+}
+@keyframes twinkle {
+  from { opacity:var(--min-op,0.2); transform:scale(1); }
+  to   { opacity:var(--max-op,0.9); transform:scale(1.3); }
+}
+
+.planet-wrap { position:absolute; right:-60px; top:-40px; width:320px; height:320px; }
+.planet {
+  position:absolute; right:20px; top:20px; width:220px; height:220px; border-radius:50%;
+  background: radial-gradient(circle at 38% 38%, #3a1060 0%, #1e0840 40%, #0d0520 80%, #080210 100%);
+  box-shadow: inset -30px -20px 60px rgba(193,52,144,0.5), inset 20px 15px 40px rgba(100,20,80,0.4), 0 0 60px rgba(193,52,144,0.25), 0 0 120px rgba(193,52,144,0.1);
+}
+.planet::before {
+  content:''; position:absolute; inset:10%; border-radius:50%;
+  background: repeating-linear-gradient(160deg, transparent 0px, transparent 18px, rgba(193,52,144,0.08) 18px, rgba(193,52,144,0.08) 20px);
+}
+.ring { position:absolute; border-radius:50%; border:3px solid rgba(193,52,144,0.45); top:50%; left:50%; transform:translate(-50%,-50%) rotateX(72deg); pointer-events:none; }
+.ring-1 { width:290px; height:290px; border-color:rgba(193,52,144,0.55); border-width:4px; }
+.ring-2 { width:330px; height:330px; border-color:rgba(197,55,147,0.30); border-width:2px; }
+.ring-3 { width:370px; height:370px; border-color:rgba(255,115,204,0.15); border-width:1px; }
+
+.rocket { position:absolute; left:68px; bottom:115px; width:40px; transform:rotate(-35deg); filter:drop-shadow(0 0 12px rgba(255,115,204,0.7)); animation:float 4s ease-in-out infinite; }
+.flame  { position:absolute; left:68px; bottom:108px; width:12px; height:22px; transform:rotate(-35deg) translateX(14px) translateY(4px); animation:float 4s ease-in-out infinite; }
+.flame::before { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,#ff9944,#ff5500,transparent); clip-path:polygon(30% 0%,70% 0%,90% 100%,10% 100%); opacity:0.9; animation:flicker2 0.1s ease-in-out infinite alternate; }
+@keyframes float  { 0%,100%{transform:rotate(-35deg) translateY(0);} 50%{transform:rotate(-35deg) translateY(-8px);} }
+@keyframes flicker2 { from{opacity:0.9;} to{opacity:0.6;} }
+
+.orbit { position:absolute; border:1px dashed rgba(193,52,144,0.25); border-radius:50%; pointer-events:none; }
+.orbit-1 { width:370px; height:160px; left:-90px; bottom:60px; transform:rotate(-18deg); }
+
+.content { position:absolute; left:52px; top:0; width:300px; height:100%; display:flex; flex-direction:column; justify-content:center; padding-top:10px; }
+.eyebrow { font-family:var(--font); font-weight:500; font-size:13px; color:var(--pink-lt); letter-spacing:3px; margin-bottom:10px; opacity:0.85; }
+.headline { font-family:var(--font); font-weight:700; color:var(--text); letter-spacing:1px; line-height:0.92; margin-bottom:18px; }
+.headline .line-1 { font-size:62px; display:block; }
+.headline .line-2 { font-size:34px; display:block; color:var(--pink-lt); white-space:nowrap; }
+.divider { width:52px; height:3px; background:var(--pink); margin-bottom:16px; }
+.body-text { font-family:var(--font); font-weight:400; font-size:14px; color:var(--text-dim); line-height:1.55; letter-spacing:0.3px; max-width:240px; }
+
+.date-pill { position:absolute; left:50px; bottom:38px; background:rgba(193,52,144,0.18); border:2px solid var(--pink-mid); border-radius:16px; backdrop-filter:blur(21px); -webkit-backdrop-filter:blur(21px); padding:10px 26px; display:inline-flex; align-items:center; gap:10px; }
+.date-pill .star-icon { font-size:14px; color:var(--pink-lt); animation:spin 8s linear infinite; }
+@keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.date-pill span { font-family:var(--font); font-weight:700; font-size:22px; color:var(--text); letter-spacing:1px; }
+
+.faculty-tag { position:absolute; right:0; bottom:0; background:var(--pink); padding:6px 14px 6px 18px; clip-path:polygon(16px 0%,100% 0%,100% 100%,0% 100%); }
+.faculty-tag span { font-family:var(--font); font-size:10px; font-weight:600; color:#fff; letter-spacing:2px; }
+
+.glow-top { position:absolute; top:-80px; right:80px; width:300px; height:200px; background:radial-gradient(ellipse,rgba(193,52,144,0.18) 0%,transparent 70%); pointer-events:none; }
+.scanlines { position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 3px); pointer-events:none; }
+</style>
+
+</head>
+<body>
+<div class="post" id="post-a">
+  <div class="stars" id="stars-a"><div class="star" style="width: 0.942081px; height: 0.942081px; left: 28.1923%; top: 35.817%; --d: 5.0s; --delay: 3.1s; --min-op: 0.23; --max-op: 0.86; animation-duration: 5s; animation-delay: 3.1s;"></div><div class="star" style="width: 0.925961px; height: 0.925961px; left: 34.533%; top: 98.7441%; --d: 3.1s; --delay: 0.3s; --min-op: 0.15; --max-op: 0.55; animation-duration: 3.1s; animation-delay: 0.3s;"></div><div class="star" style="width: 1.11815px; height: 1.11815px; left: 99.0178%; top: 62.6251%; --d: 4.1s; --delay: 3.1s; --min-op: 0.11; --max-op: 0.43; animation-duration: 4.1s; animation-delay: 3.1s;"></div><div class="star" style="width: 2.27511px; height: 2.27511px; left: 58.2265%; top: 87.6875%; --d: 4.2s; --delay: 0.5s; --min-op: 0.20; --max-op: 0.73; animation-duration: 4.2s; animation-delay: 0.5s;"></div><div class="star" style="width: 0.844776px; height: 0.844776px; left: 36.4097%; top: 14.2333%; --d: 2.6s; --delay: 0.8s; --min-op: 0.25; --max-op: 0.46; animation-duration: 2.6s; animation-delay: 0.8s;"></div><div class="star" style="width: 1.50201px; height: 1.50201px; left: 31.7279%; top: 60.4724%; --d: 4.7s; --delay: 1.3s; --min-op: 0.13; --max-op: 0.62; animation-duration: 4.7s; animation-delay: 1.3s;"></div><div class="star" style="width: 1.4088px; height: 1.4088px; left: 90.8106%; top: 63.732%; --d: 4.0s; --delay: 2.0s; --min-op: 0.26; --max-op: 0.59; animation-duration: 4s; animation-delay: 2s;"></div><div class="star" style="width: 1.58633px; height: 1.58633px; left: 26.4203%; top: 31.0042%; --d: 2.7s; --delay: 1.5s; --min-op: 0.23; --max-op: 0.54; animation-duration: 2.7s; animation-delay: 1.5s;"></div><div class="star" style="width: 0.419338px; height: 0.419338px; left: 82.9179%; top: 38.2873%; --d: 4.9s; --delay: 2.6s; --min-op: 0.23; --max-op: 0.81; animation-duration: 4.9s; animation-delay: 2.6s;"></div><div class="star" style="width: 0.782495px; height: 0.782495px; left: 81.2832%; top: 15.8387%; --d: 3.5s; --delay: 4.0s; --min-op: 0.16; --max-op: 0.65; animation-duration: 3.5s; animation-delay: 4s;"></div><div class="star" style="width: 0.612919px; height: 0.612919px; left: 55.5075%; top: 42.1419%; --d: 4.5s; --delay: 1.9s; --min-op: 0.27; --max-op: 0.41; animation-duration: 4.5s; animation-delay: 1.9s;"></div><div class="star" style="width: 1.11735px; height: 1.11735px; left: 23.6011%; top: 33.6383%; --d: 3.8s; --delay: 0.8s; --min-op: 0.13; --max-op: 0.60; animation-duration: 3.8s; animation-delay: 0.8s;"></div><div class="star" style="width: 3.0962px; height: 3.0962px; left: 63.4839%; top: 2.06657%; --d: 4.7s; --delay: 3.0s; --min-op: 0.14; --max-op: 0.63; animation-duration: 4.7s; animation-delay: 3s;"></div><div class="star" style="width: 1.54982px; height: 1.54982px; left: 82.2744%; top: 81.7397%; --d: 3.3s; --delay: 0.6s; --min-op: 0.22; --max-op: 0.74; animation-duration: 3.3s; animation-delay: 0.6s;"></div><div class="star" style="width: 0.779508px; height: 0.779508px; left: 60.482%; top: 83.4006%; --d: 4.8s; --delay: 3.5s; --min-op: 0.26; --max-op: 0.72; animation-duration: 4.8s; animation-delay: 3.5s;"></div><div class="star" style="width: 1.02461px; height: 1.02461px; left: 53.5529%; top: 79.9935%; --d: 4.4s; --delay: 3.8s; --min-op: 0.30; --max-op: 0.59; animation-duration: 4.4s; animation-delay: 3.8s;"></div><div class="star" style="width: 0.460034px; height: 0.460034px; left: 10.7641%; top: 98.9238%; --d: 2.6s; --delay: 2.5s; --min-op: 0.24; --max-op: 0.63; animation-duration: 2.6s; animation-delay: 2.5s;"></div><div class="star" style="width: 0.818084px; height: 0.818084px; left: 34.9169%; top: 15.724%; --d: 4.3s; --delay: 0.7s; --min-op: 0.12; --max-op: 0.88; animation-duration: 4.3s; animation-delay: 0.7s;"></div><div class="star" style="width: 0.591034px; height: 0.591034px; left: 91.348%; top: 46.3605%; --d: 2.0s; --delay: 0.9s; --min-op: 0.17; --max-op: 0.41; animation-duration: 2s; animation-delay: 0.9s;"></div><div class="star" style="width: 0.7516px; height: 0.7516px; left: 53.6134%; top: 10.9458%; --d: 4.5s; --delay: 3.5s; --min-op: 0.20; --max-op: 0.89; animation-duration: 4.5s; animation-delay: 3.5s;"></div><div class="star" style="width: 0.458713px; height: 0.458713px; left: 91.2835%; top: 65.1017%; --d: 3.8s; --delay: 3.1s; --min-op: 0.14; --max-op: 0.41; animation-duration: 3.8s; animation-delay: 3.1s;"></div><div class="star" style="width: 1.27508px; height: 1.27508px; left: 70.3787%; top: 87.9697%; --d: 4.9s; --delay: 2.8s; --min-op: 0.24; --max-op: 0.74; animation-duration: 4.9s; animation-delay: 2.8s;"></div><div class="star" style="width: 1.16905px; height: 1.16905px; left: 92.7533%; top: 80.2811%; --d: 4.7s; --delay: 3.7s; --min-op: 0.29; --max-op: 0.49; animation-duration: 4.7s; animation-delay: 3.7s;"></div><div class="star" style="width: 1.06289px; height: 1.06289px; left: 42.8236%; top: 97.7903%; --d: 4.5s; --delay: 2.6s; --min-op: 0.30; --max-op: 0.57; animation-duration: 4.5s; animation-delay: 2.6s;"></div><div class="star" style="width: 1.25965px; height: 1.25965px; left: 6.86404%; top: 97.368%; --d: 4.7s; --delay: 3.9s; --min-op: 0.13; --max-op: 0.52; animation-duration: 4.7s; animation-delay: 3.9s;"></div><div class="star" style="width: 0.435891px; height: 0.435891px; left: 75.5038%; top: 12.6434%; --d: 4.0s; --delay: 1.1s; --min-op: 0.18; --max-op: 0.52; animation-duration: 4s; animation-delay: 1.1s;"></div><div class="star" style="width: 0.598518px; height: 0.598518px; left: 92.7345%; top: 95.603%; --d: 2.1s; --delay: 2.2s; --min-op: 0.13; --max-op: 0.72; animation-duration: 2.1s; animation-delay: 2.2s;"></div><div class="star" style="width: 0.641524px; height: 0.641524px; left: 98.1537%; top: 76.9248%; --d: 4.9s; --delay: 3.2s; --min-op: 0.28; --max-op: 0.74; animation-duration: 4.9s; animation-delay: 3.2s;"></div><div class="star" style="width: 0.797704px; height: 0.797704px; left: 18.8624%; top: 44.2811%; --d: 2.7s; --delay: 3.7s; --min-op: 0.18; --max-op: 0.47; animation-duration: 2.7s; animation-delay: 3.7s;"></div><div class="star" style="width: 1.3427px; height: 1.3427px; left: 1.99541%; top: 94.9061%; --d: 2.5s; --delay: 0.8s; --min-op: 0.19; --max-op: 0.75; animation-duration: 2.5s; animation-delay: 0.8s;"></div><div class="star" style="width: 1.74205px; height: 1.74205px; left: 56.6412%; top: 52.869%; --d: 2.1s; --delay: 3.3s; --min-op: 0.30; --max-op: 0.54; animation-duration: 2.1s; animation-delay: 3.3s;"></div><div class="star" style="width: 1.36045px; height: 1.36045px; left: 47.5052%; top: 34.1867%; --d: 3.2s; --delay: 2.0s; --min-op: 0.25; --max-op: 0.57; animation-duration: 3.2s; animation-delay: 2s;"></div><div class="star" style="width: 0.862354px; height: 0.862354px; left: 11.2221%; top: 50.6665%; --d: 2.2s; --delay: 2.4s; --min-op: 0.30; --max-op: 0.78; animation-duration: 2.2s; animation-delay: 2.4s;"></div><div class="star" style="width: 2.57529px; height: 2.57529px; left: 6.00034%; top: 68.6427%; --d: 4.2s; --delay: 0.1s; --min-op: 0.17; --max-op: 0.72; animation-duration: 4.2s; animation-delay: 0.1s;"></div><div class="star" style="width: 0.857644px; height: 0.857644px; left: 56.418%; top: 68.1266%; --d: 4.3s; --delay: 0.3s; --min-op: 0.12; --max-op: 0.44; animation-duration: 4.3s; animation-delay: 0.3s;"></div><div class="star" style="width: 0.634214px; height: 0.634214px; left: 26.0671%; top: 33.1%; --d: 3.9s; --delay: 3.3s; --min-op: 0.20; --max-op: 0.79; animation-duration: 3.9s; animation-delay: 3.3s;"></div><div class="star" style="width: 2.75319px; height: 2.75319px; left: 39.4185%; top: 48.9597%; --d: 4.1s; --delay: 1.6s; --min-op: 0.29; --max-op: 0.62; animation-duration: 4.1s; animation-delay: 1.6s;"></div><div class="star" style="width: 0.579995px; height: 0.579995px; left: 25.9585%; top: 49.1672%; --d: 4.5s; --delay: 2.6s; --min-op: 0.14; --max-op: 0.42; animation-duration: 4.5s; animation-delay: 2.6s;"></div><div class="star" style="width: 2.029px; height: 2.029px; left: 26.027%; top: 45.2262%; --d: 3.0s; --delay: 2.0s; --min-op: 0.14; --max-op: 0.50; animation-duration: 3s; animation-delay: 2s;"></div><div class="star" style="width: 0.623181px; height: 0.623181px; left: 65.3274%; top: 23.5525%; --d: 2.3s; --delay: 2.7s; --min-op: 0.12; --max-op: 0.61; animation-duration: 2.3s; animation-delay: 2.7s;"></div><div class="star" style="width: 1.11677px; height: 1.11677px; left: 54.7233%; top: 89.6822%; --d: 2.7s; --delay: 3.8s; --min-op: 0.25; --max-op: 0.85; animation-duration: 2.7s; animation-delay: 3.8s;"></div><div class="star" style="width: 0.585872px; height: 0.585872px; left: 52.5078%; top: 56.1144%; --d: 3.5s; --delay: 2.6s; --min-op: 0.24; --max-op: 0.68; animation-duration: 3.5s; animation-delay: 2.6s;"></div><div class="star" style="width: 0.711612px; height: 0.711612px; left: 25.4704%; top: 31.2226%; --d: 3.4s; --delay: 2.8s; --min-op: 0.22; --max-op: 0.49; animation-duration: 3.4s; animation-delay: 2.8s;"></div><div class="star" style="width: 1.05973px; height: 1.05973px; left: 51.9886%; top: 37.6463%; --d: 2.5s; --delay: 1.6s; --min-op: 0.17; --max-op: 0.42; animation-duration: 2.5s; animation-delay: 1.6s;"></div><div class="star" style="width: 3.29318px; height: 3.29318px; left: 38.046%; top: 7.1824%; --d: 4.2s; --delay: 0.0s; --min-op: 0.16; --max-op: 0.69; animation-duration: 4.2s; animation-delay: 0s;"></div><div class="star" style="width: 0.542916px; height: 0.542916px; left: 95.0446%; top: 64.5675%; --d: 2.5s; --delay: 0.0s; --min-op: 0.15; --max-op: 0.69; animation-duration: 2.5s; animation-delay: 0s;"></div><div class="star" style="width: 1.10613px; height: 1.10613px; left: 70.9378%; top: 51.2463%; --d: 3.9s; --delay: 0.8s; --min-op: 0.17; --max-op: 0.57; animation-duration: 3.9s; animation-delay: 0.8s;"></div><div class="star" style="width: 0.873919px; height: 0.873919px; left: 5.44468%; top: 43.6669%; --d: 4.7s; --delay: 2.6s; --min-op: 0.16; --max-op: 0.52; animation-duration: 4.7s; animation-delay: 2.6s;"></div><div class="star" style="width: 1.18318px; height: 1.18318px; left: 53.3674%; top: 86.2238%; --d: 3.2s; --delay: 1.6s; --min-op: 0.14; --max-op: 0.76; animation-duration: 3.2s; animation-delay: 1.6s;"></div><div class="star" style="width: 1.21046px; height: 1.21046px; left: 46.1973%; top: 43.7069%; --d: 3.8s; --delay: 0.5s; --min-op: 0.19; --max-op: 0.79; animation-duration: 3.8s; animation-delay: 0.5s;"></div><div class="star" style="width: 0.731801px; height: 0.731801px; left: 17.1348%; top: 25.7246%; --d: 2.8s; --delay: 0.2s; --min-op: 0.27; --max-op: 0.50; animation-duration: 2.8s; animation-delay: 0.2s;"></div><div class="star" style="width: 1.36318px; height: 1.36318px; left: 30.2649%; top: 85.5522%; --d: 3.6s; --delay: 0.7s; --min-op: 0.19; --max-op: 0.40; animation-duration: 3.6s; animation-delay: 0.7s;"></div><div class="star" style="width: 0.540603px; height: 0.540603px; left: 1.37251%; top: 32.4222%; --d: 3.1s; --delay: 0.7s; --min-op: 0.28; --max-op: 0.68; animation-duration: 3.1s; animation-delay: 0.7s;"></div><div class="star" style="width: 0.476241px; height: 0.476241px; left: 78.1262%; top: 12.7421%; --d: 4.1s; --delay: 4.0s; --min-op: 0.16; --max-op: 0.43; animation-duration: 4.1s; animation-delay: 4s;"></div><div class="star" style="width: 1.19513px; height: 1.19513px; left: 16.5871%; top: 89.3873%; --d: 4.4s; --delay: 3.5s; --min-op: 0.18; --max-op: 0.78; animation-duration: 4.4s; animation-delay: 3.5s;"></div><div class="star" style="width: 1.19487px; height: 1.19487px; left: 12.1665%; top: 51.1474%; --d: 3.1s; --delay: 2.6s; --min-op: 0.28; --max-op: 0.44; animation-duration: 3.1s; animation-delay: 2.6s;"></div><div class="star" style="width: 1.55419px; height: 1.55419px; left: 55.6705%; top: 99.2657%; --d: 2.2s; --delay: 0.0s; --min-op: 0.19; --max-op: 0.77; animation-duration: 2.2s; animation-delay: 0s;"></div><div class="star" style="width: 0.537172px; height: 0.537172px; left: 14.3992%; top: 18.4971%; --d: 3.3s; --delay: 3.2s; --min-op: 0.27; --max-op: 0.41; animation-duration: 3.3s; animation-delay: 3.2s;"></div><div class="star" style="width: 1.5377px; height: 1.5377px; left: 66.3986%; top: 92.9546%; --d: 2.4s; --delay: 2.5s; --min-op: 0.27; --max-op: 0.88; animation-duration: 2.4s; animation-delay: 2.5s;"></div><div class="star" style="width: 2.3826px; height: 2.3826px; left: 69.5428%; top: 0.0131098%; --d: 3.4s; --delay: 1.5s; --min-op: 0.18; --max-op: 0.41; animation-duration: 3.4s; animation-delay: 1.5s;"></div><div class="star" style="width: 1.5185px; height: 1.5185px; left: 81.8097%; top: 70.6914%; --d: 3.2s; --delay: 1.1s; --min-op: 0.22; --max-op: 0.79; animation-duration: 3.2s; animation-delay: 1.1s;"></div><div class="star" style="width: 0.496914px; height: 0.496914px; left: 99.2606%; top: 46.1823%; --d: 3.1s; --delay: 3.0s; --min-op: 0.17; --max-op: 0.73; animation-duration: 3.1s; animation-delay: 3s;"></div><div class="star" style="width: 1.32481px; height: 1.32481px; left: 36.0146%; top: 6.98534%; --d: 4.3s; --delay: 2.0s; --min-op: 0.18; --max-op: 0.49; animation-duration: 4.3s; animation-delay: 2s;"></div><div class="star" style="width: 0.94498px; height: 0.94498px; left: 0.371698%; top: 73.286%; --d: 2.7s; --delay: 1.1s; --min-op: 0.16; --max-op: 0.75; animation-duration: 2.7s; animation-delay: 1.1s;"></div><div class="star" style="width: 1.45513px; height: 1.45513px; left: 59.1631%; top: 22.9658%; --d: 2.8s; --delay: 2.3s; --min-op: 0.27; --max-op: 0.82; animation-duration: 2.8s; animation-delay: 2.3s;"></div><div class="star" style="width: 1.19789px; height: 1.19789px; left: 19.6409%; top: 37.4611%; --d: 3.1s; --delay: 2.7s; --min-op: 0.20; --max-op: 0.45; animation-duration: 3.1s; animation-delay: 2.7s;"></div><div class="star" style="width: 0.444938px; height: 0.444938px; left: 13.1654%; top: 56.4876%; --d: 3.6s; --delay: 0.0s; --min-op: 0.17; --max-op: 0.67; animation-duration: 3.6s; animation-delay: 0s;"></div><div class="star" style="width: 1.5052px; height: 1.5052px; left: 96.0754%; top: 4.26577%; --d: 3.7s; --delay: 1.6s; --min-op: 0.27; --max-op: 0.81; animation-duration: 3.7s; animation-delay: 1.6s;"></div><div class="star" style="width: 1.13083px; height: 1.13083px; left: 95.984%; top: 68.9439%; --d: 3.3s; --delay: 2.7s; --min-op: 0.26; --max-op: 0.66; animation-duration: 3.3s; animation-delay: 2.7s;"></div><div class="star" style="width: 0.95425px; height: 0.95425px; left: 18.6707%; top: 19.1054%; --d: 2.2s; --delay: 3.1s; --min-op: 0.19; --max-op: 0.44; animation-duration: 2.2s; animation-delay: 3.1s;"></div><div class="star" style="width: 1.52007px; height: 1.52007px; left: 22.9282%; top: 43.3291%; --d: 3.7s; --delay: 0.4s; --min-op: 0.21; --max-op: 0.58; animation-duration: 3.7s; animation-delay: 0.4s;"></div><div class="star" style="width: 1.09422px; height: 1.09422px; left: 14.1222%; top: 29.7995%; --d: 2.1s; --delay: 3.3s; --min-op: 0.28; --max-op: 0.53; animation-duration: 2.1s; animation-delay: 3.3s;"></div><div class="star" style="width: 1.51776px; height: 1.51776px; left: 99.2157%; top: 46.4067%; --d: 2.4s; --delay: 1.4s; --min-op: 0.17; --max-op: 0.43; animation-duration: 2.4s; animation-delay: 1.4s;"></div><div class="star" style="width: 0.590449px; height: 0.590449px; left: 46.1886%; top: 87.6094%; --d: 2.8s; --delay: 3.4s; --min-op: 0.21; --max-op: 0.69; animation-duration: 2.8s; animation-delay: 3.4s;"></div><div class="star" style="width: 1.04638px; height: 1.04638px; left: 71.9467%; top: 26.1178%; --d: 4.0s; --delay: 3.3s; --min-op: 0.27; --max-op: 0.58; animation-duration: 4s; animation-delay: 3.3s;"></div><div class="star" style="width: 0.824823px; height: 0.824823px; left: 79.944%; top: 80.0074%; --d: 3.4s; --delay: 0.9s; --min-op: 0.14; --max-op: 0.79; animation-duration: 3.4s; animation-delay: 0.9s;"></div><div class="star" style="width: 0.812364px; height: 0.812364px; left: 68.0593%; top: 27.9257%; --d: 3.1s; --delay: 3.6s; --min-op: 0.25; --max-op: 0.42; animation-duration: 3.1s; animation-delay: 3.6s;"></div><div class="star" style="width: 3.05352px; height: 3.05352px; left: 65.6717%; top: 9.36752%; --d: 2.4s; --delay: 0.7s; --min-op: 0.19; --max-op: 0.51; animation-duration: 2.4s; animation-delay: 0.7s;"></div><div class="star" style="width: 0.923138px; height: 0.923138px; left: 20.9391%; top: 76.4433%; --d: 3.5s; --delay: 2.9s; --min-op: 0.27; --max-op: 0.74; animation-duration: 3.5s; animation-delay: 2.9s;"></div><div class="star" style="width: 1.30432px; height: 1.30432px; left: 4.39875%; top: 82.1043%; --d: 3.7s; --delay: 2.8s; --min-op: 0.19; --max-op: 0.44; animation-duration: 3.7s; animation-delay: 2.8s;"></div><div class="star" style="width: 1.28868px; height: 1.28868px; left: 91.3243%; top: 95.5687%; --d: 2.3s; --delay: 2.8s; --min-op: 0.28; --max-op: 0.47; animation-duration: 2.3s; animation-delay: 2.8s;"></div><div class="star" style="width: 2.87302px; height: 2.87302px; left: 52.7823%; top: 39.1087%; --d: 4.7s; --delay: 3.9s; --min-op: 0.10; --max-op: 0.69; animation-duration: 4.7s; animation-delay: 3.9s;"></div><div class="star" style="width: 0.549946px; height: 0.549946px; left: 43.4733%; top: 20.1618%; --d: 2.9s; --delay: 3.6s; --min-op: 0.22; --max-op: 0.67; animation-duration: 2.9s; animation-delay: 3.6s;"></div><div class="star" style="width: 0.771587px; height: 0.771587px; left: 9.36953%; top: 26.3204%; --d: 4.0s; --delay: 2.9s; --min-op: 0.13; --max-op: 0.67; animation-duration: 4s; animation-delay: 2.9s;"></div><div class="star" style="width: 1.07023px; height: 1.07023px; left: 74.9373%; top: 46.108%; --d: 4.9s; --delay: 0.8s; --min-op: 0.27; --max-op: 0.56; animation-duration: 4.9s; animation-delay: 0.8s;"></div><div class="star" style="width: 1.30142px; height: 1.30142px; left: 90.5417%; top: 41.2583%; --d: 2.9s; --delay: 0.8s; --min-op: 0.23; --max-op: 0.43; animation-duration: 2.9s; animation-delay: 0.8s;"></div><div class="star" style="width: 0.507956px; height: 0.507956px; left: 12.3217%; top: 44.8351%; --d: 2.4s; --delay: 3.3s; --min-op: 0.11; --max-op: 0.63; animation-duration: 2.4s; animation-delay: 3.3s;"></div><div class="star" style="width: 1.14158px; height: 1.14158px; left: 0.973598%; top: 17.4792%; --d: 2.3s; --delay: 3.2s; --min-op: 0.14; --max-op: 0.57; animation-duration: 2.3s; animation-delay: 3.2s;"></div><div class="star" style="width: 0.56233px; height: 0.56233px; left: 49.7195%; top: 18.3091%; --d: 3.2s; --delay: 2.1s; --min-op: 0.30; --max-op: 0.49; animation-duration: 3.2s; animation-delay: 2.1s;"></div><div class="star" style="width: 2.04366px; height: 2.04366px; left: 63.6385%; top: 50.0747%; --d: 4.9s; --delay: 3.3s; --min-op: 0.21; --max-op: 0.48; animation-duration: 4.9s; animation-delay: 3.3s;"></div></div>
+  <div class="glow-top"></div>
+  <div class="planet-wrap">
+    <div class="ring ring-3"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-1"></div>
+    <div class="planet"></div>
+  </div>
+  <div class="orbit orbit-1"></div>
+  <svg class="rocket" viewBox="0 0 40 80" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#d060a0"></stop>
+        <stop offset="100%" stop-color="#ff80cc"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M20 2 C12 10 8 22 8 38 L32 38 C32 22 28 10 20 2Z" fill="url(#rg)"></path>
+    <path d="M20 2 L14 14 L26 14Z" fill="#ff9edc"></path>
+    <circle cx="20" cy="24" r="5" fill="#0e0e16" stroke="#ffb0e0" stroke-width="1.5"></circle>
+    <circle cx="20" cy="24" r="2.5" fill="#1a0830"></circle>
+    <path d="M8 38 L2 54 L12 44Z" fill="#a02878"></path>
+    <path d="M32 38 L38 54 L28 44Z" fill="#a02878"></path>
+    <rect x="15" y="38" width="10" height="6" rx="1" fill="#7a1a58"></rect>
+  </svg>
+  <svg class="flame" viewBox="0 0 12 22" xmlns="http://www.w3.org/2000/svg" width="12" height="22">
+    <path d="M6 0 L10 16 Q6 22 2 16Z" fill="#ff7722" opacity="0.9"></path>
+    <path d="M6 4 L8 14 Q6 18 4 14Z" fill="#ffcc44" opacity="0.7"></path>
+  </svg>
+  <div class="content">
+    
+    <div class="headline">
+      <span class="line-1">ДЕНЬ</span>
+      <span class="line-2">КОСМОНАВТИКИ</span>
+    </div>
+    <div class="divider"></div>
+    <div class="body-text">С праздником покорителей звёздного неба! Поехали!</div>
+  </div>
+  <div class="date-pill">
+    
+    <span>12 АПРЕЛЯ</span>
+  </div>
+  
+  <div class="scanlines"></div>
+</div>
+
+<script>
+(function(){
+  var c = document.getElementById('stars-a');
+  for (var i = 0; i < 90; i++) {
+    var s = document.createElement('div');
+    s.className = 'star';
+    var size = Math.random() < 0.15 ? (Math.random()*2+1.5) : (Math.random()*1.2+0.4);
+    var dur  = (Math.random()*3+2).toFixed(1)+'s';
+    var del  = (Math.random()*4).toFixed(1)+'s';
+    var minO = (Math.random()*0.2+0.1).toFixed(2);
+    var maxO = (Math.random()*0.5+0.4).toFixed(2);
+    s.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;--d:'+dur+';--delay:'+del+';--min-op:'+minO+';--max-op:'+maxO+';animation-duration:'+dur+';animation-delay:'+del;
+    c.appendChild(s);
+  }
+})();
+</script>
+
+
+</body></html>
